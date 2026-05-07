@@ -1,0 +1,18 @@
+
+.header {
+  margin-bottom: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.header h1 {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+}
+
+.header p {
+  color: var(--text-muted);
+}
+
+.card {
+  padding: 1.2rem;
+}

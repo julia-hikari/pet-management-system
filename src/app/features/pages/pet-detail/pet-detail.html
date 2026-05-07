@@ -1,0 +1,46 @@
+
+<section class="page-container">
+  @if (!pet) {
+    <div class="not-found card-soft">
+      <h2>Pet not found</h2>
+      <button class="btn btn-secondary" routerLink="/pets">Back to list</button>
+    </div>
+  } @else {
+    <div class="header">
+      <div>
+        <h1>Pet Details</h1>
+        <p>Overview of health and owner information.</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" routerLink="/pets">Back</button>
+        <button class="btn btn-primary" [routerLink]="['/pets/edit', pet.id]">Edit</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <article class="card image-card card-soft">
+        @if (imageLoading) {
+          <div class="image-state">
+            <div class="skeleton"></div>
+          </div>
+        } @else if (imageError || !imageUrl) {
+          <div class="image-state">Could not load image right now.</div>
+        } @else {
+          <img [src]="imageUrl" [alt]="pet.species + ' photo'" />
+        }
+        <button class="btn btn-secondary refresh" (click)="loadRandomImage()">Get new random image</button>
+      </article>
+
+      <article class="card details card-soft">
+        <div class="item"><span>Species</span><strong>{{ pet.species }}</strong></div>
+        <div class="item"><span>Gender</span><strong>{{ pet.gender }}</strong></div>
+        <div class="item"><span>Weight</span><strong>{{ pet.weight }} kg</strong></div>
+        <div class="item"><span>Color/Fur</span><strong>{{ pet.color }}</strong></div>
+        <div class="item"><span>Birth date</span><strong>{{ pet.birthDate | date: 'mediumDate' }}</strong></div>
+        <div class="item"><span>Vaccinated</span><strong>{{ pet.vaccinated ? 'Yes' : 'No' }}</strong></div>
+        <div class="item"><span>Owner name</span><strong>{{ pet.ownerName }}</strong></div>
+        <div class="item"><span>Owner phone</span><strong>{{ pet.ownerPhone }}</strong></div>
+      </article>
+    </div>
+  }
+</section>

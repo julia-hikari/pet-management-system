@@ -1,0 +1,73 @@
+
+<section class="page-container">
+  <header class="header">
+    <div>
+      <h1>Pet Management</h1>
+      <p>Manage registered pets and owner details with comfort and clarity.</p>
+    </div>
+    <button routerLink="/pets/new" class="btn btn-primary">New pet</button>
+  </header>
+
+  <div class="toolbar">
+    <label for="searchPets" class="sr-only">Search pets</label>
+    <input
+      id="searchPets"
+      type="text"
+      [(ngModel)]="search"
+      (input)="applyFilter()"
+      placeholder="Search by species, color, owner..."
+    />
+  </div>
+
+  @if (loading) {
+    <div class="state card-soft loading-block" aria-label="Loading pets">
+      <div class="skeleton line short"></div>
+      <div class="skeleton line"></div>
+      <div class="skeleton line"></div>
+    </div>
+  } @else if (pets.length === 0) {
+    <div class="state card-soft">
+      <h2>Welcome to your pet board</h2>
+      <p>No pets found yet. Start by creating your first profile.</p>
+      <button routerLink="/pets/new" class="btn btn-primary">Create first pet</button>
+    </div>
+  } @else if (filteredPets.length === 0) {
+    <div class="state card-soft">
+      <h2>No matching pets</h2>
+      <p>Try a different keyword or clear search filters.</p>
+    </div>
+  } @else {
+    <div class="table-wrap card-soft">
+      <table>
+        <thead>
+          <tr>
+            <th>Species</th>
+            <th>Gender</th>
+            <th>Weight</th>
+            <th>Color/Fur</th>
+            <th>Birth Date</th>
+            <th>Vaccinated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pet of filteredPets; track pet.id) {
+            <tr>
+              <td>{{ pet.species }}</td>
+              <td>{{ pet.gender }}</td>
+              <td>{{ pet.weight }} kg</td>
+              <td>{{ pet.color }}</td>
+              <td>{{ pet.birthDate }}</td>
+              <td><span class="pill">{{ pet.vaccinated ? 'Yes' : 'No' }}</span></td>
+              <td class="actions">
+                <a [routerLink]="['/pets', pet.id]" class="btn btn-ghost">View</a>
+                <a [routerLink]="['/pets/edit', pet.id]" class="btn btn-secondary">Edit</a>
+                <button class="btn btn-danger" (click)="deletePet(pet.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

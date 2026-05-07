@@ -1,0 +1,25 @@
+
+<section class="page-container">
+  @if (!pet) {
+    <div class="not-found card-soft">
+      <h2>Pet not found</h2>
+      <p>It may have been removed or never created.</p>
+      <button class="btn btn-secondary" routerLink="/pets">Back to list</button>
+    </div>
+  } @else {
+    <div class="header">
+      <h1>Edit Pet</h1>
+      <p>Update the information and keep records up to date.</p>
+    </div>
+
+    <div class="card card-soft">
+      <app-pet-form
+        [submitLabel]="'Update pet'"
+        [loading]="isSaving"
+        [initialValue]="pet"
+        (save)="onSave($event)"
+        (cancel)="onCancel()"
+      />
+    </div>
+  }
+</section>

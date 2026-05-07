@@ -1,0 +1,132 @@
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+
+.header h1 {
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  margin-bottom: 0.2rem;
+}
+
+.header p {
+  color: var(--text-muted);
+}
+
+.toolbar input {
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 0.76rem 0.9rem;
+  margin-bottom: 1.1rem;
+  background: #fff;
+  transition: border-color 170ms ease, box-shadow 170ms ease;
+}
+
+.toolbar input:focus {
+  border-color: #bca8f8;
+  box-shadow: 0 0 0 4px rgba(188, 168, 248, 0.24);
+  outline: none;
+}
+
+.table-wrap {
+  overflow: auto;
+  padding: 0.4rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th,
+td {
+  padding: 0.9rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #f2ebff;
+  white-space: nowrap;
+}
+
+th {
+  background: #faf7ff;
+  color: #554979;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+tbody tr {
+  transition: background-color 160ms ease;
+}
+
+tbody tr:hover {
+  background: #fdfbff;
+}
+
+.actions .btn {
+  font-size: 0.76rem;
+  padding: 0.45rem 0.65rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: #ebf8ef;
+  color: #3f7a54;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.state {
+  padding: 2.2rem 1.3rem;
+  text-align: center;
+  color: var(--text-muted);
+  display: grid;
+  gap: 0.7rem;
+}
+
+.state h2 {
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.loading-block .line {
+  height: 0.95rem;
+}
+
+.loading-block .line.short {
+  width: 40%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  clip: rect(0, 0, 0, 0);
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  th:nth-child(4),
+  td:nth-child(4),
+  th:nth-child(5),
+  td:nth-child(5) {
+    display: none;
+  }
+}

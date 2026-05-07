@@ -1,0 +1,81 @@
+
+.app-shell {
+  min-height: 100dvh;
+  padding: 1rem;
+}
+
+.topbar {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0.75rem;
+  z-index: 30;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f6dff6, #dfe9ff);
+}
+
+.brand h1 {
+  font-size: 1rem;
+}
+
+.brand p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+nav a:hover {
+  background: #f3eefc;
+}
+
+nav a.active {
+  color: #fff;
+  background: linear-gradient(140deg, var(--primary), #9a82ef);
+ }
+
+.content {
+  padding-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 0.6rem;
+  }
+}

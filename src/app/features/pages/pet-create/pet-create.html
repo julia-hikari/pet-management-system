@@ -1,0 +1,16 @@
+
+<section class="page-container">
+  <div class="header">
+    <h1>Create Pet</h1>
+    <p>Fill in the details to register a healthy and happy companion.</p>
+  </div>
+
+  <div class="card card-soft">
+    <app-pet-form
+      [submitLabel]="'Create pet'"
+      [loading]="isSaving"
+      (save)="onSave($event)"
+      (cancel)="onCancel()"
+    />
+  </div>
+</section>

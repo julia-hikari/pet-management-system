@@ -1,1 +1,139 @@
-/* You can add global styles to this file, and also import other style files */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  --bg-app: #f8f5ff;
+  --bg-soft: #fff8f3;
+  --surface: #ffffff;
+  --surface-alt: #f8f7ff;
+  --border-soft: #e7ddf3;
+  --text-main: #2f2741;
+  --text-muted: #6c6287;
+  --primary: #8168d9;
+  --primary-strong: #6e53cb;
+  --secondary: #a8d8ea;
+  --danger: #d97392;
+  --success: #6da980;
+  --shadow-soft: 0 16px 30px rgba(88, 72, 129, 0.12);
+  --shadow-sm: 0 6px 18px rgba(88, 72, 129, 0.09);
+
+  font-family: 'Inter', Roboto, 'Segoe UI', sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at top right, #ffeaf2 0%, transparent 30%),
+    radial-gradient(circle at top left, #e8f4ff 0%, transparent 35%), var(--bg-app);
+  line-height: 1.5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(129, 104, 217, 0.45);
+  outline-offset: 2px;
+}
+
+.page-container {
+  width: min(1120px, 92%);
+  margin-inline: auto;
+  padding: 1.5rem 0 2.5rem;
+  animation: fade-in 260ms ease-out;
+}
+
+.card-soft {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.62rem 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 150ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: linear-gradient(140deg, var(--primary), #9578f0);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  border-color: var(--border-soft);
+  color: var(--text-main);
+}
+
+.btn-danger {
+  background: #ffe8ef;
+  color: #a53462;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border-soft);
+  color: var(--text-muted);
+}
+
+.skeleton {
+  border-radius: 12px;
+  background: linear-gradient(100deg, #f0ebfb 20%, #fbf9ff 40%, #f0ebfb 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite linear;
+}
+
+@keyframes shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

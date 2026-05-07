@@ -1,0 +1,91 @@
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="pet-form">
+  <div class="row two">
+    <label class="field">
+      <span>Species*</span>
+      <select formControlName="species">
+        <option [ngValue]="null" disabled>Select species</option>
+        @for (species of speciesOptions; track species) {
+          <option [ngValue]="species">{{ species }}</option>
+        }
+      </select>
+      @if (form.controls.species.invalid && form.controls.species.touched) {
+        <small class="error">Species is required.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Gender*</span>
+      <select formControlName="gender">
+        <option [ngValue]="null" disabled>Select gender</option>
+        @for (gender of genderOptions; track gender) {
+          <option [ngValue]="gender">{{ gender }}</option>
+        }
+      </select>
+      @if (form.controls.gender.invalid && form.controls.gender.touched) {
+        <small class="error">Gender is required.</small>
+      }
+    </label>
+  </div>
+
+  <div class="row two">
+    <label class="field">
+      <span>Weight (kg)*</span>
+      <input type="number" min="0.1" step="0.1" formControlName="weight" placeholder="Ex: 12.5" />
+      @if (form.controls.weight.invalid && form.controls.weight.touched) {
+        <small class="error">Enter a valid weight between 0.1 and 200 kg.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Birth Date*</span>
+      <input type="date" formControlName="birthDate" />
+      @if (form.controls.birthDate.invalid && form.controls.birthDate.touched) {
+        <small class="error">Birth date is required.</small>
+      }
+    </label>
+  </div>
+
+  <div class="row two">
+    <label class="field">
+      <span>Color/Fur*</span>
+      <input type="text" formControlName="color" placeholder="Ex: White with brown spots" />
+      @if (form.controls.color.invalid && form.controls.color.touched) {
+        <small class="error">Color/Fur is required.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Vaccinated*</span>
+      <select formControlName="vaccinated">
+        <option [ngValue]="true">Yes</option>
+        <option [ngValue]="false">No</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="row two">
+    <label class="field">
+      <span>Owner Name*</span>
+      <input type="text" formControlName="ownerName" placeholder="Ex: Julia Oliveira" />
+      @if (form.controls.ownerName.invalid && form.controls.ownerName.touched) {
+        <small class="error">Owner name is required.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Owner Phone / WhatsApp*</span>
+      <input type="text" formControlName="ownerPhone" mask="(00) 00000-0000" placeholder="(00) 00000-0000" />
+      @if (form.controls.ownerPhone.invalid && form.controls.ownerPhone.touched) {
+        <small class="error">Valid phone is required.</small>
+      }
+    </label>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-secondary" (click)="cancel.emit()">Cancel</button>
+    <button type="submit" class="btn btn-primary" [disabled]="loading">
+      {{ loading ? 'Saving...' : submitLabel }}
+    </button>
+  </div>
+</form>
